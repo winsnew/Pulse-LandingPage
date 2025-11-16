@@ -44,18 +44,12 @@ const Hero = () => {
         offset: ["start end", "end start"],
     });
     const [isHovered, setIsHovered] = useState(false);
-    // const[animationKey, setAnimationKey] = useState(0);
-
-    // const handleHover = () => {
-    //     setTrigger(false);
-    //     setAnimationKey(prev=>prev+1);
-    //     requestAnimationFrame(()=> setTrigger(true));
-    // }
+    const [imageLoaded, setImageLoaded] = useState(false);
 
     const [hasMounted, setHasMounted] = useState(false);
 
     useEffect(() => {
-        const timeout = setTimeout(() => setHasMounted(true), 300); // delay to stabilize
+        const timeout = setTimeout(() => setHasMounted(true), 300);
         return () => clearTimeout(timeout);
     }, []);
 
@@ -95,10 +89,10 @@ const Hero = () => {
                             viewport={{ once: true }}
                         >
                             Trade with the Market's{" "}
-                        <span className="animate-text-gradient inline-flex bg-gradient-to-r from-neutral-600 vial-slate-500 to-neutral-300 bg-[200%_auto] bg-clip-text leading-tight text-transparent dark:from-neutral-100 dark:via-slate-400 dark:to-neutral-400">
-                            Pulse - Powered by AI Intelligence
-                        </span>
-                            
+                            <span className="animate-text-gradient inline-flex bg-gradient-to-r from-neutral-600 via-slate-500 to-neutral-300 bg-[200%_auto] bg-clip-text leading-tight text-transparent dark:from-neutral-100 dark:via-slate-400 dark:to-neutral-400">
+                                Pulse - Powered by AI Intelligence
+                            </span>
+
                         </motion.h1>
 
                         <motion.p
@@ -120,10 +114,8 @@ const Hero = () => {
                         >
                             <div className="flex sm:flex-row gap-4 justify-center items-center">
                                 <motion.a
-                                    href="#"
+                                    href="/login"
                                     className="bg-white/100 rounded-full group relative gap-2 px-4 py-2.5 text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.6)] hover:ring-2 hover:ring-white/20 hover:ring-offset-1 flex flex-row justify-evenly"
-                                    // whileHover={{ scale: 1.02, y: -2, transition: { duration: 0.3, ease: "linear" } }}
-                                    // whileTap={{ scale: 0.95, y:0, transition: {duration: 0.1, ease: "linear"}}}
                                     aria-label="Start for Free"
                                     onHoverStart={() => setIsHovered(true)}
                                     onHoverEnd={() => setIsHovered(false)}
@@ -136,13 +128,13 @@ const Hero = () => {
                                         animate={
                                             isHovered
                                                 ? {
-                                                    x: 12, // move far to the right
-                                                    y: -12,// move far up
+                                                    x: 12,
+                                                    y: -12,
                                                     opacity: 0,
                                                     transition: { duration: 0.4, ease: "linear" }
                                                 }
                                                 : {
-                                                    x: [12, 0], // re-enter from bottom-left
+                                                    x: [12, 0],
                                                     y: [-12, 0],
                                                     opacity: [0, 1],
                                                     transition: {
@@ -169,62 +161,47 @@ const Hero = () => {
                         </motion.div>
                     </motion.div>
 
-                    {/* Image */}
-                    <div className="relative max-w-[23rem] mx-auto md:max-w-5xl xl:mb-5">
+                    <div className="relative max-w-[23rem] mx-auto md:max-w-1xl lg:max-w-2xl xl:max-w-3xl xl:mb-5">
                         <motion.div
                             className="relative z-10 p-0.5 rounded-2xl bg-transparent will-change-transform"
                             initial={{ opacity: 0, y: 80, scale: 0.95, rotateX: 15 }}
                             whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
                             transition={{ duration: 1.2, ease: easeOut }}
                             style={{ y: hasMounted ? yImage : 0, scale: hasMounted ? scaleImage : 1 }}
-                            viewport={{ once: true, amount: 0.7 }}
-
+                            viewport={{ once: true, amount: 0.3 }} 
                         >
                             <motion.div
                                 className="relative bg-transparent rounded-[1rem] shadow-2xl shadow-slate-200/50 overflow-hidden"
                                 initial={{ filter: "blur(12px)", scale: 0.96 }}
                                 whileInView={{ filter: "blur(0px)", scale: 1 }}
                                 transition={{ duration: 1, ease: easeOut }}
-
                             >
-                                <div className="h-[1.4rem] bg-transparent rounded-t-[0.9rem]" />
+                                {/* <div className="h-[0rem] bg-transparent rounded-t-[0rem]" /> */}
+                                
                                 <motion.div
-                                    className="rounded-b-[0.9rem] overflow-hidden hidden md:block"
+                                    className="rounded-b-[0.9rem] overflow-hidden"
                                     initial="hidden"
                                     whileInView="visible"
-                                    viewport={{ once: true }}
+                                    viewport={{ once: true, amount: 0.3 }} 
                                     variants={fadeUpVariant(0.4)}
                                 >
-                                    <Image
-                                        src="/assets/dashboard.png"
-                                        className="w-full h-auto"
-                                        width={1024}
-                                        height={690}
-                                        alt="Pulse AI Dashboard"
-                                        loading="lazy"
-                                    />
-                                </motion.div>
-
-                                <motion.div
-                                    className="rounded-b-[0.9rem] overflow-hidden block md:hidden"
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true }}
-                                    variants={fadeUpVariant(0.4)}
-                                >
-                                    <Image
-                                        src="/assets/mobile.png"
-                                        className="w-full h-auto"
-                                        width={350}
-                                        height={700}
-                                        alt="Pulse AI Mobile Dashboard"
-                                        priority
-                                    />
+                                    <div className="w-full h-auto flex items-center justify-center bg-transparent">
+                                        <Image
+                                            src="/assets/dashboard-replace.png"
+                                            className="w-full h-auto object-contain max-w-full"
+                                            width={1000}
+                                            height={688}
+                                            alt="Pulse AI Dashboard - Influencers Intel & AI Scores"
+                                            priority
+                                            quality={85}
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1400px"
+                                            onLoad={() => setImageLoaded(true)}
+                                            
+                                        />
+                                    </div>
                                 </motion.div>
                             </motion.div>
-
                         </motion.div>
-
                     </div>
                 </div>
             </motion.section>

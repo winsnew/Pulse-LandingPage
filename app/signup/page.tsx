@@ -49,10 +49,10 @@ export default function Signup() {
       return;
     }
 
-    if (!agreeToTerms) {
-      setErrors(['Please agree to the beta terms and privacy policy']);
-      return;
-    }
+    // if (!agreeToTerms) {
+    //   setErrors(['Please agree to the beta terms and privacy policy']);
+    //   return;
+    // }
 
     setIsLoading(true);
 
@@ -67,10 +67,9 @@ export default function Signup() {
       const response = await authService.register(userData);
       router.push(`/verify-email?email=${encodeURIComponent(formData.email)}`);
       
-    } catch (err) {
-      // client side shouldn't know what exact internal caused errors.
+    } catch (err: any) {
       console.error('Registration error: something went wrong');
-      setErrors(['Registration failed. Please try again.']);
+      setErrors(err.message ? [err.message] : ['Registration failed. Please try again.']);
     } finally {
       setIsLoading(false);
     }
@@ -86,13 +85,13 @@ export default function Signup() {
       {/* Background with planet horizon effect */}
       <div className="absolute inset-0 "></div>
 
-      {/* Company Logo/Name */}
-      <div className="absolute top-10 left-15 z-20">
+      
+      {/* <div className="absolute top-10 left-15 z-20">
         <div className="flex items-center space-x-3">
           <img src="/favicon.png" alt="Logo" className="w-8 h-8" />
-          {/* <span className="text-2xl font-bold text-white">Pulse</span> */}
+         
         </div>
-      </div>
+      </div> */}
 
       {/* Content */}
       <div className="relative z-10 min-h-screen flex items-center justify-center px-4">
@@ -224,7 +223,7 @@ export default function Signup() {
               </AnimatedButton>
 
               {/* Terms and Privacy Policy Checkbox */}
-              <div className="flex items-center justify-center space-x-2">
+              {/* <div className="flex items-center justify-center space-x-2">
                 <input
                   type="checkbox"
                   id="agreeToTerms"
@@ -243,7 +242,7 @@ export default function Signup() {
                     privacy policy
                   </Link>
                 </label>
-              </div>
+              </div> */}
 
               {/* Divider */}
               <div className="relative my-4">

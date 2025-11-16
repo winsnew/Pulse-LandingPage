@@ -30,8 +30,8 @@ export default function ForgotPassword() {
 
       setEmailSent(true);
       setSuccess(true);
-    } catch (err) {
-      setError("Failed to send reset email. Please try again.");
+    } catch (err: any) {
+      setError(err.message ? err.message : 'Failed to send reset email. Please try again.');
       setSuccess(false);
     } finally {
       setIsLoading(false);
@@ -45,11 +45,11 @@ export default function ForgotPassword() {
         <div className="absolute inset-0"></div>
 
         {/* Company Logo */}
-        <div className="absolute top-10 left-15 z-20">
+        {/* <div className="absolute top-10 left-15 z-20">
           <div className="flex items-center space-x-3">
             <img src="/favicon.png" alt="Logo" className="w-8 h-8" />
           </div>
-        </div>
+        </div> */}
 
         {/* Content */}
         <div className="relative z-10 min-h-screen flex items-center justify-center px-4">

@@ -14,10 +14,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   return (
     <NavbarProvider>
-      {!isAuthPage && <Header />}
+      {!isAuthPage ? <Header/> : <Header />}
       <Gradient />
       {children}
-      {!isAuthPage ? <AuthFooter /> : <AuthFooter/>}
+      {!isAuthPage ? <Footer /> : <AuthFooter/>}
     </NavbarProvider>
   )
 }

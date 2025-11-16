@@ -7,7 +7,7 @@ import { authService } from '@/hooks/services/auth';
 import { useRouter } from 'next/navigation';
 import { tokenService, isValidEmail } from '@/lib/auth/utils';
 
-const API_DASHBOARD_URL = process.env.NEXT_PUBLIC_DASHBOARD_URL;
+const API_DASHBOARD_URL = process.env.NEXT_PUBLIC_PULSE_DASHBOARD_URL;
 
 export default function Login() {
   const router = useRouter();
@@ -29,7 +29,7 @@ export default function Login() {
             refresh_token: tokens.refresh_token
           }
         },
-        'http://localhost:3001'
+        `${API_DASHBOARD_URL}`
       );
       
       console.log('Tokens sent via postMessage to localhost:3001');
@@ -70,30 +70,31 @@ export default function Login() {
       router.push(redirectUrl)
       localStorage.removeItem('access_token');
       localStorage.removeItem('refresh_token');
-    } catch (err) {
-      setError('Login failed. Please try again.');
+    } catch (err: any) {
+      setError(err.message ? err.message : 'Login failed. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
+  
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
     if (error) setError('');
   };
-
+  
   return (
     <div className="min-h-screen relative overflow-hidden">
       {/* Background with planet horizon effect */}
       <div className="absolute inset-0 "> </div>
 
       {/* Company Logo/Name */}
-      <div className="absolute top-10 left-15 z-20">
+      {/* <div className="absolute top-10 left-15 z-20">
         <div className="flex items-center space-x-3">
           <img src="/favicon.png" alt="Logo" className="w-8 h-8" />
-          {/* <span className="font-semibold text-white">Pulse</span> */}
+          
         </div>
-      </div>
+      </div> */}
 
       {/* Content */}
       <div className="relative z-10 min-h-screen flex items-center justify-center px-4">
