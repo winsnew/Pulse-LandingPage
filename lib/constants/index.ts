@@ -39,9 +39,9 @@ export const footerLinks = {
     Product: [
         { name: "Features", href: "/#features" },
         // { name: "Pricing", href: "/#pricing" },
-        // { name: "API", href: "/api" },
-        { name: "Integrations", href: "/integrations" },
-        { name: "Security", href: "/security" },
+        { name: "API", href: "/api" },
+        // { name: "Integrations", href: "/integrations" },
+        // { name: "Security", href: "/security" },
     ],
     Company: [
         { name: "About", href: "/about" },
