@@ -85,3 +85,4 @@ export const validatePassword = (password: string): PasswordValid => {
 
   return valid;
 };
+
